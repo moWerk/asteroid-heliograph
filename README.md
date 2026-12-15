@@ -48,10 +48,10 @@ SailfishOS's own (see below).
   `/apps/harbour-asteroid-heliograph/typed`).
 - The app reads the accelerometer to keep the banner level, so it asks
   once for the Sensors permission when it is started from the app grid.
-- The brightness is raised to maximum while a message is shown and set
-  back when the app closes normally, as on the watch. If the app is
+- The brightness is raised to maximum while the app runs and set
+  back when it closes normally, as on the watch. If the app is
   killed, the brightness stays at maximum.
-- Install: `devel-su pkcon install-local harbour-asteroid-heliograph-1.3.0-1.noarch.rpm`
+- Install: `devel-su pkcon install-local harbour-asteroid-heliograph-1.3.1-1.noarch.rpm`
 - Build: `mb2 -t SailfishOS-5.1.0.11-aarch64 build` with the Sailfish
   Platform SDK.
 
@@ -121,7 +121,7 @@ its own dark background over the ambience. 1.3.0 is a SailfishOS page:
 <img src="screenshots/heliograph-1.png" width="270" alt="Message page"> <img src="screenshots/heliograph-2.png" width="270" alt="Full screen banner, held sideways and turned level with the tilt">
 
 Twemoji graphics (c) Twitter, Inc and other contributors, CC-BY 4.0
-(`qml/images/twemoji/`).
+(`qml/images/twemoji/`; see Credits).
 
 Checked: the author used it on a Jolla C2 (5.1) and set the layout. Not
 checked on the Jolla Tablet (4.6) or the Jolla 1 (3.4).
@@ -130,3 +130,17 @@ checked on the Jolla Tablet (4.6) or the Jolla 1 (3.4).
 Disclosure: LLMGD-3 · origin O1 (prompted by a forum post; layout, live tile and emoji asked for by the author, set and used by him on a Jolla C2; LLM-implemented; self-graded)
 LLMGD: v0.3; assurance=A3; flags=U,T; origin={O0:.5,O1:.5}; origin_headline=O1; scope=code+assets+packaging+docs; graded-by=claude-opus-5-5; retrieval=author-side
 ```
+
+## Credits
+
+- Heliograph began as an [AsteroidOS](https://asteroidos.org/) watch app
+  by the author; the watch version is on the `main` branch.
+- App developer **poetaster** pointed out that these ports need no
+  compiled code (1.2.0, pure QML).
+- Forum user **nthn** pointed out that Silica is more than a transparent
+  theme (1.3.0, Silica controls).
+- The six emoji of the Emoji category are [Twemoji](https://github.com/jdecked/twemoji) 15.1.0
+  graphics, (c) Twitter, Inc and other contributors, CC-BY 4.0
+  (`qml/images/twemoji/`).
+
+Release history: [CHANGELOG.md](CHANGELOG.md).

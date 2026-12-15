@@ -7,7 +7,7 @@ Name=Heliograph
 Comment=Show a message as a big scrolling banner
 
 [X-Sailjail]
-# Sandboxed. The app reads the accelerometer (Sensors) to keep the banner level, and sets the display brightness while it shows a message.
+# Sandboxed. The app reads the accelerometer (Sensors) to keep the banner level, and raises the display brightness while it runs.
 OrganizationName=net.mowerk
 ApplicationName=harbour-asteroid-heliograph
 Permissions=Sensors
