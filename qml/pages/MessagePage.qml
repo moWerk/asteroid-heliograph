@@ -30,8 +30,19 @@ Page {
     property real userPixelsPerSecond: 300
     property real blinkCycleMs:        1200
 
-    property bool isBlinkMode: catIndex === categories.indexOf("Emoji")
-    property bool isSmallFont: catIndex === categories.indexOf("Emoji") || catIndex === categories.indexOf("Kaomoji")
+    // what a pick of a category or message sets, and the drag's limits
+    readonly property real pickSpeed:   900
+    readonly property real pickBlinkMs: 1200
+    readonly property real speedMin:    160
+    readonly property real speedMax:    2000
+    readonly property real blinkMinMs:  300
+    readonly property real blinkMaxMs:  1500
+
+    // Emoji and Kaomoji are the last two categories; keyed on the position,
+    // not the name, so a translated name cannot break blink mode
+    readonly property int emojiIndex: categories.length - 2
+    property bool isBlinkMode: catIndex === emojiIndex
+    property bool isSmallFont: catIndex === emojiIndex || catIndex === emojiIndex + 1
 
     property real smoothedX: 0
     property real smoothedY: 0
@@ -166,8 +177,8 @@ Page {
     property int msgIndex: 0
 
     function resetSpeed() {
-        userPixelsPerSecond = 900
-        blinkCycleMs        = 1200
+        userPixelsPerSecond = pickSpeed
+        blinkCycleMs        = pickBlinkMs
     }
 
     readonly property string shownMessage: messages[catIndex] ? messages[catIndex][msgIndex] : ""
@@ -179,9 +190,6 @@ Page {
     Binding { target: app; property: "bannerSpeed";    value: root.userPixelsPerSecond }
     Binding { target: app; property: "blinkCycleMs";   value: root.blinkCycleMs }
     Binding { target: app; property: "screenWidth";    value: root.width }
-
-    // keep the pickers on the shown category and message, also after a
-    // reload or an edit
 
     // --- Display: full brightness while the app runs, restored when it closes ---
     property int startBrightness: -1
@@ -425,10 +433,10 @@ Page {
             var r     = -pressAngle * Math.PI / 180
             var delta = dx * Math.cos(r) - dy * Math.sin(r)
             if (root.isBlinkMode) {
-                root.blinkCycleMs = Math.max(300, Math.min(1500, pressBlinkCycle - delta / 1.5))
+                root.blinkCycleMs = Math.max(root.blinkMinMs, Math.min(root.blinkMaxMs, pressBlinkCycle - delta / 1.5))
             } else {
-                // SailfishOS: up to 2000 px/s, 1500 was too slow for the long phone screen (mo)
-                root.userPixelsPerSecond = Math.max(160, Math.min(2000, pressSpeed - delta / 1.5))
+                // SailfishOS: up to 2000 px/s, 1500 was too slow for the long phone screen (the author)
+                root.userPixelsPerSecond = Math.max(root.speedMin, Math.min(root.speedMax, pressSpeed - delta / 1.5))
             }
             speedLabel.opacity = 1
         }
@@ -462,7 +470,7 @@ Page {
         visible: app.messageOn
         rotation: app.messageOn ? root.rollAngle : 0
         text: root.isBlinkMode
-            ? (root.blinkCycleMs > 0 ? Math.round(60000 / root.blinkCycleMs) + " bpm" : "static")
+            ? Math.round(60000 / root.blinkCycleMs) + " bpm"
             : Math.round(root.userPixelsPerSecond) + " px/s"
         font.pixelSize: Theme.fontSizeHuge * 1.25
         color: Theme.highlightColor
