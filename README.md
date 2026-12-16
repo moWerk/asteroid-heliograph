@@ -47,11 +47,16 @@ SailfishOS's own (see below).
   countdown. Typed messages are kept by the app (dconf,
   `/apps/harbour-asteroid-heliograph/typed`).
 - The app reads the accelerometer to keep the banner level, so it asks
-  once for the Sensors permission when it is started from the app grid.
-- The brightness is raised to maximum while the app runs and set
-  back when it closes normally, as on the watch. If the app is
-  killed, the brightness stays at maximum.
-- Install: `devel-su pkcon install-local harbour-asteroid-heliograph-1.4.0-1.noarch.rpm`
+  once for camera access when it is started from the app grid: on
+  SailfishOS the Camera permission includes the motion sensors (the
+  Sensors permission is not allowed in the Jolla Store). The camera is
+  never used.
+- This build raises the brightness to maximum while the app runs and sets
+  it back when it closes normally, as on the watch. If the app is killed,
+  the brightness stays at maximum. The Jolla Store version leaves the
+  brightness alone (the store does not allow apps to set it); it is built
+  with `mb2 -t SailfishOS-5.1.0.11-aarch64 build -- --with store`.
+- Install: `devel-su pkcon install-local harbour-asteroid-heliograph-1.4.1-1.noarch.rpm`
 - Build: `mb2 -t SailfishOS-5.1.0.11-aarch64 build` with the Sailfish
   Platform SDK.
 

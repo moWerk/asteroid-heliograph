@@ -18,7 +18,6 @@
 import QtQuick 2.6
 import QtSensors 5.2
 import Sailfish.Silica 1.0
-import org.nemomobile.systemsettings 1.0
 import Nemo.KeepAlive 1.2
 import "."
 
@@ -191,24 +190,11 @@ Page {
     Binding { target: app; property: "blinkCycleMs";   value: root.blinkCycleMs }
     Binding { target: app; property: "screenWidth";    value: root.width }
 
-    // --- Display: full brightness while the app runs, restored when it closes ---
-    property int startBrightness: -1
-
+    // --- Display: kept on while the banner shows; full brightness while the app runs
+    // (not in the Jolla Store build, see Brightness.qml) ---
     DisplayBlanking { preventBlanking: app.messageOn }
 
-    Component.onDestruction: {
-        if (startBrightness !== -1)
-            displaySettings.brightness = startBrightness
-    }
-
-    DisplaySettings {
-        id: displaySettings
-        onBrightnessChanged: {
-            if (root.startBrightness !== -1) return
-            root.startBrightness = brightness
-            brightness = maximumBrightness
-        }
-    }
+    Brightness { }
 
     // The page fits the screen without scrolling: the header, the pickers (closed) and the
     // buttons keep their size, the banner square and the four gaps share the rest. The square

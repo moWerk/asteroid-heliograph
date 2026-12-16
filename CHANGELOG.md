@@ -5,6 +5,16 @@ AsteroidOS watch app it was ported from is on the `main` branch; the
 `sailfishos` branch is the port. Tags are `sfos-v<version>`; versions
 without a tag were not released.
 
+## 1.4.1 (2026-12-16, sfos-v1.4.1)
+
+- The app asks for camera access instead of Sensors: the Camera
+  permission includes the motion sensors, and Sensors is not allowed in
+  the Jolla Store. The camera is never used.
+- A Jolla Store build (`mb2 build -- --with store`) without the brightness
+  control, which the store does not allow; it installs `store/Brightness.qml`,
+  an empty item, in place of `qml/pages/Brightness.qml`. The GitHub build
+  still raises the brightness while the app runs.
+
 ## 1.4.0 (2026-12-16, sfos-v1.4.0)
 
 On screen:

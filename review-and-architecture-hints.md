@@ -17,10 +17,11 @@ The port was written by an LLM (Claude), directed and tested by the author, who 
 ## Architecture
 
 - `qml/harbour-asteroid-heliograph.qml`: the Silica `ApplicationWindow` and the cover, which shows the banner itself (`BannerView`), scaled down.
-- `qml/pages/MessagePage.qml` (about 480 lines): a Silica `Page` in a `SilicaFlickable`. Categories and messages, the preview that grows into the full-screen banner turned level by the accelerometer (a square of the screen's diagonal, so it covers the screen at any angle), drag to adjust speed, Add / Remove, the brightness.
+- `qml/pages/MessagePage.qml` (about 480 lines): a Silica `Page` in a `SilicaFlickable`. Categories and messages, the preview that grows into the full-screen banner turned level by the accelerometer (a square of the screen's diagonal, so it covers the screen at any angle), drag to adjust speed, Add / Remove, the display kept on while the banner shows.
 - `qml/pages/BannerView.qml`: the banner content, used by page and cover: scrolling text, or a blinking emoji (Twemoji SVG for the six built-in ones).
 - `qml/pages/BannerScroll.qml`: the scrolling text, moved by an `XAnimator` on the render thread.
-- `qml/pages/Picker.qml`: a two-line ComboBox (label, value at double size) with a `ContextMenu`. BeatFork's `TunePicker.qml` is the same component (it shows `modelData.name`); a fix to one belongs in the other too.
+- `qml/pages/Picker.qml`: Silica's `ComboBox` with press-and-drag (Rustrx's `HoldComboBox`): a tap opens the list, a long press opens it and follows the finger, release picks. The list always opens inline (`menu.open`), never as Silica's separate page. BeatFork's `TunePicker.qml` is still the old two-line picker.
+- `qml/pages/Brightness.qml`: full brightness while the app runs, restored on close (`org.nemomobile.systemsettings`). The Jolla Store build (`mb2 build -- --with store`) installs `store/Brightness.qml`, an empty item, in its place and drops the systemsettings requirement, because the store refuses that import.
 - `qml/pages/AddMessageDialog.qml`: the Silica `Dialog` for an own message.
 - `qml/pages/MessageStore.qml`: QML singleton for own messages, a JSON list in dconf (`/apps/harbour-asteroid-heliograph/typed`).
 - Packaging: pure QML, no binary. `Exec=sailfish-qml harbour-asteroid-heliograph` (package `libsailfishapp-launcher`), the `.pro` is `TEMPLATE = aux` with plain `INSTALLS`, and the spec is `BuildArch: noarch` with an xz payload (rpm 4.14 on SailfishOS 3.4 can not unpack the zstd of newer SDKs).

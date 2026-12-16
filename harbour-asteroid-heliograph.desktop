@@ -7,7 +7,9 @@ Name=Heliograph
 Comment=Show a message as a big scrolling banner
 
 [X-Sailjail]
-# Sandboxed. The app reads the accelerometer (Sensors) to keep the banner level, and raises the display brightness while it runs.
+# Sandboxed. The app reads the accelerometer to keep the banner level; Camera is the
+# permission that includes the motion sensors (Sensors itself is not allowed in the Jolla
+# Store), the camera is never used. The GitHub build also raises the display brightness.
 OrganizationName=net.mowerk
 ApplicationName=harbour-asteroid-heliograph
-Permissions=Sensors
+Permissions=Camera
