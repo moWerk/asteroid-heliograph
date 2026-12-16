@@ -18,17 +18,27 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 
-// A ComboBox in two lines: the label as Silica sets it, the value below at
-// double size, easy to hit on a phone. A tap opens the list below it.
-BackgroundItem {
+// A ComboBox that behaves like Rustrx's choice boxes: a tap opens the list, and press,
+// hold, drag to a choice (it lights up) and release picks it, as a list item's menu does.
+// The list always opens inline below the box, never as a separate page (Silica would push
+// one past five choices); the page scrolls while it is open. Silica's ComboBox opens only
+// on a click: the drag goes through the ContextMenu's own highlighting and activation
+// (_highlightMenuItem, _activatedMenuItem, _contentColumn), checked before use, so a
+// Silica without them keeps the tap. The shown choice follows selectedIndex, also when
+// the list itself changes (another category).
+ComboBox {
     id: picker
 
-    property string label
-    property var    model: []
-    property int    currentIndex: 0
+    property var model: []
+    property int selectedIndex: 0
     signal picked(int index)
 
-    property ContextMenu menu: ContextMenu {
+    // the ComboBox sets currentIndex itself on a pick, which would break a binding
+    currentIndex: selectedIndex
+    onSelectedIndexChanged: currentIndex = selectedIndex
+    onModelChanged: currentIndex = selectedIndex
+
+    menu: ContextMenu {
         Repeater {
             model: picker.model
             MenuItem {
@@ -38,39 +48,41 @@ BackgroundItem {
         }
     }
 
-    contentHeight: column.height + 2 * Theme.paddingLarge * 2
-    // follows the list as it opens and closes, as Silica's ComboBox does;
-    // switching back at once showed the closing list inside the picker
-    height: contentHeight + (menu.parent === menuAnchor ? menu.height : 0)
-    // The list opens on this anchor below the text, not on the picker:
-    // ContextMenu highlights its whole parent while it opens, which flashed
-    // over the label (the author, found in Benchymark 2026-10-17).
-    onClicked: menu.open(menuAnchor)
+    readonly property bool _canDrag: !!menu && typeof menu._highlightMenuItem === "function"
+                                     && typeof menu._activatedMenuItem === "function" && !!menu._contentColumn
 
-    Item {
-        id: menuAnchor
-        y: picker.contentHeight
-        width: picker.width
-        height: picker.menu.parent === menuAnchor ? picker.menu.height : 0
-    }
+    highlighted: hold.pressed && hold.containsMouse && !hold.dragging
 
-    Column {
-        id: column
-        x: Theme.horizontalPageMargin
-        y: Theme.paddingLarge * 2
-        width: parent.width - 2 * x
+    function _openChoices() { menu.open(picker) }
 
-        Label {
-            text: picker.label
-            color: picker.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
-            font.pixelSize: Theme.fontSizeMedium
+    MouseArea {
+        id: hold
+        property bool dragging
+        // the box's own line, not the list opened under it
+        anchors { left: parent.left; right: parent.right; top: parent.top }
+        height: picker.contentItem.height
+        // an open list takes its taps itself
+        enabled: picker.enabled && (!picker._menuOpen || dragging)
+        // the page may scroll until the list is held
+        preventStealing: dragging
+
+        onClicked: if (!dragging) picker._openChoices()
+        onPressAndHold: {
+            if (!picker._canDrag) { picker._openChoices(); return }
+            dragging = true
+            picker._openChoices()
         }
-        Label {
-            width: parent.width
-            text: picker.model[picker.currentIndex] !== undefined ? picker.model[picker.currentIndex] : ""
-            color: picker.highlighted ? Theme.highlightColor : Theme.primaryColor
-            font.pixelSize: Theme.fontSizeMedium * 2
-            truncationMode: TruncationMode.Fade
+        onPositionChanged: {
+            if (!dragging) return
+            var p = mapToItem(picker.menu, mouse.x, mouse.y)
+            picker.menu._highlightMenuItem(p.y - picker.menu._contentColumn.y)
         }
+        onReleased: {
+            if (!dragging) return
+            dragging = false
+            if (picker.menu._highlightedItem)
+                picker.menu._activatedMenuItem(picker.menu._highlightedItem)
+        }
+        onCanceled: dragging = false
     }
 }

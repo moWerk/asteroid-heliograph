@@ -51,7 +51,7 @@ SailfishOS's own (see below).
 - The brightness is raised to maximum while the app runs and set
   back when it closes normally, as on the watch. If the app is
   killed, the brightness stays at maximum.
-- Install: `devel-su pkcon install-local harbour-asteroid-heliograph-1.3.1-1.noarch.rpm`
+- Install: `devel-su pkcon install-local harbour-asteroid-heliograph-1.4.0-1.noarch.rpm`
 - Build: `mb2 -t SailfishOS-5.1.0.11-aarch64 build` with the Sailfish
   Platform SDK.
 

@@ -214,8 +214,8 @@ Page {
     // buttons keep their size, the banner square and the four gaps share the rest. The square
     // is at most as wide as before (8 paddings narrower than the screen) and shrinks on a short
     // screen; the gaps take what is left, at least one padding each.
-    readonly property real fixedHeight: header.height + categoryBox.contentHeight
-                                        + messageBox.contentHeight + editButtons.height
+    readonly property real fixedHeight: header.height + categoryBox.contentItem.height
+                                        + messageBox.contentItem.height + editButtons.height
     readonly property real freeHeight: height - fixedHeight
     readonly property real squareSize: Math.max(0, Math.min(width - 8 * Theme.paddingLarge,
                                                             freeHeight - 4 * Theme.paddingLarge))
@@ -226,8 +226,8 @@ Page {
         id: flick
         anchors.fill: parent
         contentHeight: Math.max(height, fixedHeight + squareSize + 4 * gap)
-                       + (categoryBox.height - categoryBox.contentHeight)
-                       + (messageBox.height - messageBox.contentHeight)
+                       + (categoryBox.height - categoryBox.contentItem.height)
+                       + (messageBox.height - messageBox.contentItem.height)
         interactive: !app.messageOn
 
         VerticalScrollDecorator { }
@@ -252,7 +252,7 @@ Page {
                 //% "Category"
                 label: qsTrId("id-category")
                 model: root.categories
-                currentIndex: root.catIndex
+                selectedIndex: root.catIndex
                 onPicked: {
                     if (index === root.catIndex) return
                     root.catIndex = index
@@ -337,7 +337,7 @@ Page {
                 //% "Message"
                 label: qsTrId("id-message")
                 model: root.messages[root.catIndex]
-                currentIndex: root.msgIndex
+                selectedIndex: root.msgIndex
                 onPicked: {
                     root.msgIndex = index
                     root.resetSpeed()

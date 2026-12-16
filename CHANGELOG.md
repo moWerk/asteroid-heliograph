@@ -5,9 +5,12 @@ AsteroidOS watch app it was ported from is on the `main` branch; the
 `sailfishos` branch is the port. Tags are `sfos-v<version>`; versions
 without a tag were not released.
 
-## Unreleased
+## 1.4.0 (2026-12-16, sfos-v1.4.0)
 
 On screen:
+- The category and message pickers are Silica choice boxes: a tap opens
+  the list, and press, hold, drag to a choice and release picks it, as in
+  a list item's menu. The list always opens below the box, never as a page.
 - The page fits the screen without scrolling. The banner square and the
   gaps share the height left by the header, the pickers and the buttons;
   the square shrinks on a short screen. It scrolls only while a picker's
@@ -22,8 +25,7 @@ Under the hood:
 - The drag limits and the speed a pick sets are named properties; a
   label branch that could never show and an orphan comment are gone.
 - The .desktop comment and the README say the brightness is raised while
-  the app runs (it is, not only while a message is shown); the README
-  installs 1.3.1.
+  the app runs (it is, not only while a message is shown).
 - `tests/test_static.py`: qmllint, the Qt 5.6 syntax traps, the
   translation file, licence headers, packaging names, the README's
   install line against the spec, and the built-in emoji against their

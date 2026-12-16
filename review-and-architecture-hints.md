@@ -47,6 +47,6 @@ Twemoji files, translations, packaging.
 
 ## How it was tested
 
-The author used 1.3.0 on a Jolla C2 (SailfishOS 5.1) and set the layout there; it was not checked on the Jolla Tablet (4.6) or the Jolla 1 (3.4). 1.3.1 was installed on the C2 and the Tablet, the fix itself not yet seen on a device. 1.2.0, the same app with the watch interface, was installed and started on all three, adding and removing typed messages not tried. The checks of each version are in its commit message and README section.
+The author tested 1.4.0 on the Jolla Phone 2026 (5.2.0.22): the page fitting the screen, the double tap and the pickers with press and drag. The author used 1.3.0 on a Jolla C2 (SailfishOS 5.1) and set the layout there; it was not checked on the Jolla Tablet (4.6) or the Jolla 1 (3.4). 1.3.1 was installed on the C2 and the Tablet, the fix itself not yet seen on a device. 1.2.0, the same app with the watch interface, was installed and started on all three, adding and removing typed messages not tried. The checks of each version are in its commit message and README section.
 
 `tests/test_static.py` reads the sources without building: qmllint, the Qt 5.6 syntax traps, the `.ts` against the `qsTrId` calls, licence headers, the packaging names, the README's install line against the spec, and the built-in emoji against their pictures. Run it with `python3 -m pytest -q tests/`.
