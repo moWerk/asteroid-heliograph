@@ -39,7 +39,7 @@ The `sailfishos` branch is the SailfishOS version, built for Sailfish OS
 SailfishOS's own (see below).
 
 - Pick a category and a message, tap the preview to show the banner full
-  screen, tap again to close it. While it runs, drag along the banner to
+  screen, double tap to close it. While it runs, drag along the banner to
   change the scroll speed (or, for emoji, the blink rate).
 - Your own messages: **Add Message**, type, accept. The message goes into
   the Custom category, the first one, and is shown at once. In the Custom

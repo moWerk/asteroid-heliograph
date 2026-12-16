@@ -7,7 +7,15 @@ without a tag were not released.
 
 ## Unreleased
 
-Nothing on screen changes.
+On screen:
+- The page fits the screen without scrolling. The banner square and the
+  gaps share the height left by the header, the pickers and the buttons;
+  the square shrinks on a short screen. It scrolls only while a picker's
+  list is open.
+- A double tap closes the full screen banner. A single tap did, and so did
+  holding or turning the phone in the hand.
+
+Under the hood:
 - Blink mode and the small font are keyed on the position of the Emoji
   and Kaomoji categories, no longer on their English names, so a
   translation of those names cannot break them.

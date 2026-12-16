@@ -210,14 +210,24 @@ Page {
         }
     }
 
-    readonly property real gap: Theme.paddingLarge * 8 / 3
-    readonly property real squareSize: width - 8 * Theme.paddingLarge
+    // The page fits the screen without scrolling: the header, the pickers (closed) and the
+    // buttons keep their size, the banner square and the four gaps share the rest. The square
+    // is at most as wide as before (8 paddings narrower than the screen) and shrinks on a short
+    // screen; the gaps take what is left, at least one padding each.
+    readonly property real fixedHeight: header.height + categoryBox.contentHeight
+                                        + messageBox.contentHeight + editButtons.height
+    readonly property real freeHeight: height - fixedHeight
+    readonly property real squareSize: Math.max(0, Math.min(width - 8 * Theme.paddingLarge,
+                                                            freeHeight - 4 * Theme.paddingLarge))
+    readonly property real gap: Math.max(Theme.paddingLarge, (freeHeight - squareSize) / 4)
 
-    // The page scrolls, so a picker's list can open in full below it.
+    // Scrolls only while a picker's list is open, so the list can open in full below it.
     SilicaFlickable {
         id: flick
         anchors.fill: parent
-        contentHeight: Math.max(height, editButtons.y + editButtons.height + root.gap)
+        contentHeight: Math.max(height, fixedHeight + squareSize + 4 * gap)
+                       + (categoryBox.height - categoryBox.contentHeight)
+                       + (messageBox.height - messageBox.contentHeight)
         interactive: !app.messageOn
 
         VerticalScrollDecorator { }
@@ -387,7 +397,8 @@ Page {
         }
     }
 
-    // While the banner is big: a tap closes it, a drag along it changes the speed.
+    // While the banner is big: a double tap closes it, a drag along it changes the speed.
+    // A single tap closed it before, and holding or turning the phone in the hand did too.
     MouseArea {
         anchors.fill: parent
         enabled: app.messageOn
@@ -399,6 +410,7 @@ Page {
         property real pressAngle:      0
         property bool tracking:        false
         property bool axisDecided:     false
+        property bool lastWasTap:      false
         property real threshold:       Theme.startDragDistance
 
         onPressed: {
@@ -442,14 +454,20 @@ Page {
         }
 
         onReleased: {
-            if (!tracking) app.messageOn = false
+            lastWasTap      = !tracking
             tracking        = false
             axisDecided     = false
             preventStealing = false
             speedHideTimer.restart()
         }
 
+        // only two taps close it, not a drag followed by a tap
+        onDoubleClicked: {
+            if (lastWasTap) app.messageOn = false
+        }
+
         onCanceled: {
+            lastWasTap      = false
             tracking        = false
             axisDecided     = false
             preventStealing = false
