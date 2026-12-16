@@ -48,8 +48,13 @@ https://raw.githubusercontent.com/moWerk/asteroid-heliograph/sailfishos/store/ic
 
 ## Screenshots (1 to 3, at least 1080 px wide)
 
-TODO, on the Jolla Phone 2026 (1080 wide natively): the main page, the banner full screen
-with text, an emoji blinking.
+1. https://raw.githubusercontent.com/moWerk/asteroid-heliograph/sailfishos/store/screenshot-picker-1080x2378.jpg
+2. https://raw.githubusercontent.com/moWerk/asteroid-heliograph/sailfishos/store/screenshot-banner-1080x2378.jpg
+3. https://raw.githubusercontent.com/moWerk/asteroid-heliograph/sailfishos/store/screenshot-custom-1080x2378.jpg
+
+Taken by the author on the Jolla Phone 2026 (1032 x 2272, 2026-12-16): the Social category
+with "Taxi!", the banner full screen and tilted, the Custom category with an own message.
+Scaled by 1.047 to the 1080 px width the form asks for.
 
 ## Cover image (1080x540)
 
