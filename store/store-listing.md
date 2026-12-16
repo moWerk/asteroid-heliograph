@@ -58,4 +58,7 @@ Scaled by 1.047 to the 1080 px width the form asks for.
 
 ## Cover image (1080x540)
 
-TODO: the author's choice.
+https://raw.githubusercontent.com/moWerk/asteroid-heliograph/sailfishos/store/cover-1080x540.jpg
+
+The author's choice: the full screen "TAXI!" banner screenshot, turned a quarter so the word
+reads across, scaled to 540 px high and cut to 1080 x 540 at the centre.
